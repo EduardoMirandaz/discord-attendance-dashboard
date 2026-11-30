@@ -1,8 +1,9 @@
 # 🎙️ Discord Voice Attendance Dashboard
 
-Painel em **Streamlit** que mede a presença de alunos e tutores em canais de voz do Discord usados como
-salas de estudo ("co-learning"). Os dados vêm dos logs de entrada/saída que o bot **Dyno** publica num canal de texto;
+Dash que mede a presença de alunos e tutores em canais de voz do Discord usados como
+salas de estudo ("co-learning"). Os dados vêm dos logs de entrada/saída que o bot **Dyno** publica no canal de texto do nosso server da T10;
 o painel transforma esses eventos em sessões, métricas, rankings e relatórios.
+
 
 > **Dados de demonstração:** todos os nomes, e-mails e IDs deste repositório são fictícios, gerados por
 > [`scripts/generate_demo_data.py`](scripts/generate_demo_data.py). Nenhum dado real de alunos é publicado.
@@ -31,7 +32,7 @@ Canal de logs (Dyno) ──► extract_messages.py ──► JSON bruto ──�
 Planilha de matrículas ──► fetch_enrollments.py ──► data/enrollments.csv.gz ─────────────────────────────────┴──► app.py
 ```
 
-Eventos `joined`/`left` são pareados por usuário e canal em sessões; sessões sem saída registrada são limitadas a 2 h.
+Eventos `joined`/`left` são pareados por usuário e canal em sessões; sessões sem saída registrada são limitadas a 2 h... 
 
 | Arquivo | Função |
 |---|---|
@@ -52,9 +53,6 @@ python -m venv .venv
 .venv/bin/python scripts/generate_demo_data.py   # opcional: os dados de demo já estão em data/
 .venv/bin/streamlit run app.py
 ```
-
-Para usar dados reais, ajuste os IDs em `config.py` / `voice_data.py` e defina `DISCORD_TOKEN`
-(e opcionalmente `ENROLLMENT_SHEET_ID`, `GOOGLE_COOKIE`, `DISCORD_WEBHOOK_URL`, `APP_URL`) num `.env`.
 
 ## Stack
 
